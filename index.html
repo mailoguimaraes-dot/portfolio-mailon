@@ -1,0 +1,2598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mailon Albuquerque Guimarães — Windows 7 Aero</title>
+  <style>
+    /* =====================================================================
+       RESET & BASE — TIPOGRAFIA CLÁSSICA WINDOWS 7
+       ===================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --aero-blur: blur(14px);
+      --aero-bg: rgba(185, 215, 240, 0.34);
+      --aero-bg-inactive: rgba(200, 220, 235, 0.22);
+      --aero-border: rgba(255, 255, 255, 0.72);
+      --aero-inner-border: rgba(0, 0, 0, 0.32);
+      --aero-shadow: 0 18px 45px rgba(0, 12, 32, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.35) inset;
+      --taskbar-bg: rgba(12, 36, 62, 0.62);
+      --font-win: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-win);
+      color: #111;
+      user-select: none;
+      background: #0a2a5e;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+    }
+
+    /* =====================================================================
+       PAPEL DE PAREDE — HARMONY (WINDOWS 7) EM CSS + SVG
+       ===================================================================== */
+    #desktop {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 52% 48%, rgba(84, 214, 255, 0.85) 0%, rgba(18, 126, 212, 0.65) 28%, rgba(8, 56, 128, 0.92) 64%, #031533 100%),
+        linear-gradient(135deg, #062558 0%, #0d62b2 45%, #041d42 100%);
+    }
+
+    #wallpaper-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* =====================================================================
+       ÍCONES DA ÁREA DE TRABALHO
+       ===================================================================== */
+    #desktop-icons {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 10px;
+      padding: 16px 14px 60px;
+      height: calc(100vh - 44px);
+      width: fit-content;
+    }
+
+    .desktop-icon {
+      width: 84px;
+      padding: 8px 6px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      text-align: center;
+      transition: background 0.14s ease, border-color 0.14s ease;
+    }
+
+    .desktop-icon:hover {
+      background: rgba(165, 215, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.42);
+      box-shadow: 0 0 8px rgba(130, 205, 255, 0.25) inset;
+    }
+
+    .desktop-icon.selected {
+      background: rgba(108, 178, 240, 0.38);
+      border-color: rgba(200, 234, 255, 0.78);
+      box-shadow: 0 0 10px rgba(255, 255, 255, 0.25) inset;
+    }
+
+    .desktop-icon .icon-graphic {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.48));
+    }
+
+    .desktop-icon .icon-label {
+      color: #fff;
+      font-size: 12px;
+      line-height: 1.25;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.92), 0 0 6px rgba(0, 0, 0, 0.75);
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       GADGETS DA ÁREA DE TRABALHO (CANTO SUPERIOR DIREITO)
+       ===================================================================== */
+    #gadgets-area {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      pointer-events: auto;
+    }
+
+    .gadget {
+      border-radius: 10px;
+      background: rgba(12, 28, 48, 0.48);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38), 0 1px 0 rgba(255, 255, 255, 0.35) inset;
+      padding: 10px;
+      color: #fff;
+    }
+
+    /* Relógio Analógico */
+    #gadget-clock {
+      width: 132px;
+      height: 132px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: radial-gradient(circle at 35% 28%, rgba(255, 255, 255, 0.28), rgba(14, 28, 48, 0.78));
+      border: 2px solid rgba(220, 240, 255, 0.65);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45), 0 0 12px rgba(120, 200, 255, 0.35) inset;
+    }
+
+    /* Medidor CPU/RAM */
+    #gadget-meter {
+      width: 148px;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, rgba(25, 42, 62, 0.72), rgba(8, 16, 28, 0.85));
+    }
+
+    .meter-title {
+      font-size: 11px;
+      color: #a9d6ff;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .meter-row {
+      margin-bottom: 7px;
+    }
+
+    .meter-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .meter-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      margin-bottom: 3px;
+      color: #e6f2ff;
+    }
+
+    .meter-bar {
+      height: 8px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.45);
+    }
+
+    .meter-fill {
+      height: 100%;
+      border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+
+    .meter-fill.cpu {
+      background: linear-gradient(90deg, #2ecc71, #f1c40f, #e74c3c);
+    }
+
+    .meter-fill.ram {
+      background: linear-gradient(90deg, #3498db, #4fd1ff);
+    }
+
+    /* =====================================================================
+       DICA RÁPIDA / ASSISTENTE DISCRETO
+       ===================================================================== */
+    #assistant-bubble {
+      position: fixed;
+      right: 18px;
+      bottom: 58px;
+      z-index: 40;
+      width: 270px;
+      background: linear-gradient(180deg, rgba(255, 255, 240, 0.96), rgba(235, 245, 255, 0.94));
+      border: 1px solid rgba(70, 125, 180, 0.72);
+      border-radius: 8px;
+      padding: 12px 14px;
+      box-shadow: 0 10px 26px rgba(0, 18, 42, 0.42);
+      color: #16293d;
+      font-size: 12px;
+      line-height: 1.45;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    #assistant-bubble.hidden {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+
+    #assistant-bubble .bubble-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-weight: 700;
+      color: #0b4a8b;
+    }
+
+    #assistant-close {
+      background: transparent;
+      border: none;
+      color: #555;
+      font-size: 15px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 0 4px;
+    }
+
+    #assistant-close:hover {
+      color: #c0392b;
+    }
+
+    .bubble-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .bubble-btn {
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 4px;
+      border: 1px solid #8ab4dc;
+      background: linear-gradient(180deg, #f5faff, #d8ebfc);
+      color: #0c3d6e;
+      cursor: pointer;
+    }
+
+    .bubble-btn:hover {
+      background: linear-gradient(180deg, #ffffff, #c5e3ff);
+    }
+
+    /* =====================================================================
+       JANELAS — EFEITO AERO GLASS DO WINDOWS 7
+       ===================================================================== */
+    .window {
+      position: fixed;
+      min-width: 300px;
+      min-height: 200px;
+      border-radius: 8px;
+      padding: 0 6px 6px 6px;
+      background: var(--aero-bg);
+      backdrop-filter: var(--aero-blur);
+      -webkit-backdrop-filter: var(--aero-blur);
+      border: 1px solid var(--aero-border);
+      box-shadow: var(--aero-shadow);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .window::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.08) 38%, rgba(255, 255, 255, 0) 56%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .window.inactive {
+      background: var(--aero-bg-inactive);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+    }
+
+    .window.minimized {
+      display: none !important;
+    }
+
+    .window.maximized {
+      top: 0 !important;
+      left: 0 !important;
+      width: 100vw !important;
+      height: calc(100vh - 44px) !important;
+      border-radius: 0 !important;
+    }
+
+    .window-titlebar {
+      position: relative;
+      z-index: 2;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px 0 4px;
+      cursor: move;
+      user-select: none;
+    }
+
+    .window-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: #0b1929;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 14px rgba(255, 255, 255, 0.9);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-right: 10px;
+    }
+
+    .window-title svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .window-controls {
+      display: flex;
+      align-items: flex-start;
+      height: 22px;
+      border-radius: 0 0 4px 4px;
+      overflow: hidden;
+      border: 1px solid rgba(0, 0, 0, 0.38);
+      border-top: none;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
+      margin-top: -8px;
+      flex-shrink: 0;
+    }
+
+    .win-btn {
+      width: 28px;
+      height: 20px;
+      border: none;
+      border-right: 1px solid rgba(0, 0, 0, 0.25);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(190, 212, 234, 0.42) 50%, rgba(155, 185, 215, 0.55) 100%);
+      color: #162433;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      transition: background 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .win-btn:last-child {
+      border-right: none;
+    }
+
+    .win-btn:hover {
+      background: linear-gradient(180deg, #e7f4ff 0%, #86c7f9 50%, #3d98e0 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 0 8px rgba(85, 182, 255, 0.85) inset;
+    }
+
+    .win-btn.close {
+      width: 42px;
+      background: linear-gradient(180deg, rgba(235, 150, 145, 0.85) 0%, rgba(192, 68, 56, 0.78) 50%, rgba(162, 42, 32, 0.9) 100%);
+      color: #fff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+    }
+
+    .win-btn.close:hover {
+      background: linear-gradient(180deg, #ff998f 0%, #e63928 50%, #b81d12 100%);
+      box-shadow: 0 0 10px rgba(255, 95, 80, 0.9) inset;
+    }
+
+    .window-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid var(--aero-inner-border);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.65);
+      overflow: auto;
+      display: flex;
+      flex-direction: column;
+      user-select: text;
+    }
+
+    /* =====================================================================
+       CONTEÚDO DOS APLICATIVOS
+       ===================================================================== */
+    /* Barra de endereço / toolbar estilo Windows Explorer */
+    .explorer-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      background: linear-gradient(180deg, #f3f7fc 0%, #dce7f5 100%);
+      border-bottom: 1px solid #b4c7de;
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    .address-bar {
+      flex: 1;
+      background: #fff;
+      border: 1px solid #9ab0c7;
+      border-radius: 2px;
+      padding: 3px 8px;
+      font-size: 12px;
+      color: #1f334a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .explorer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+      gap: 12px;
+      padding: 16px;
+      flex: 1;
+      align-content: start;
+      background: #ffffff;
+    }
+
+    .explorer-item {
+      border: 1px solid transparent;
+      border-radius: 4px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 12px;
+      transition: background 0.12s, border-color 0.12s;
+    }
+
+    .explorer-item:hover {
+      background: linear-gradient(180deg, #f1f8ff 0%, #dbeeff 100%);
+      border-color: #a8cfff;
+    }
+
+    .explorer-item .photo-thumb {
+      width: 100%;
+      aspect-ratio: 4/3;
+      border-radius: 3px;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .explorer-item .item-meta {
+      font-size: 10.5px;
+      color: #5b6d82;
+    }
+
+    /* Bloco de Notas (Sobre_mim.txt) */
+    .notepad-menu {
+      display: flex;
+      gap: 14px;
+      padding: 3px 10px;
+      background: #f5f6f7;
+      border-bottom: 1px solid #d7dce2;
+      font-size: 12px;
+      color: #222;
+      flex-shrink: 0;
+    }
+
+    .notepad-content {
+      flex: 1;
+      padding: 16px 18px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #16181a;
+      background: #fff;
+      white-space: pre-wrap;
+      overflow-y: auto;
+    }
+
+    .notepad-status {
+      padding: 3px 10px;
+      background: #f0f0f0;
+      border-top: 1px solid #d7dce2;
+      font-size: 11px;
+      color: #444;
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+
+    /* Windows Media Player 12 */
+    .wmp-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: linear-gradient(180deg, #0a1f3c 0%, #071224 100%);
+      color: #eaf4ff;
+    }
+
+    .wmp-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      gap: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .wmp-visualizer {
+      display: flex;
+      align-items: flex-end;
+      gap: 5px;
+      height: 76px;
+      padding: 8px 16px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(120, 195, 255, 0.25);
+    }
+
+    .vis-bar {
+      width: 9px;
+      height: 12px;
+      border-radius: 3px 3px 0 0;
+      background: linear-gradient(180deg, #62e3ff 0%, #1976d2 100%);
+      transition: height 0.14s ease;
+    }
+
+    .wmp-track-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      text-align: center;
+    }
+
+    .wmp-track-artist {
+      font-size: 12px;
+      color: #9ec8f5;
+    }
+
+    .wmp-playlist {
+      width: 100%;
+      max-width: 360px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 6px;
+    }
+
+    .wmp-track-item {
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      cursor: pointer;
+      color: #cfe6ff;
+      border: 1px solid transparent;
+    }
+
+    .wmp-track-item:hover {
+      background: rgba(70, 150, 230, 0.22);
+    }
+
+    .wmp-track-item.active {
+      background: rgba(70, 165, 255, 0.35);
+      border-color: rgba(140, 210, 255, 0.5);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .wmp-controls {
+      background: linear-gradient(180deg, rgba(44, 92, 148, 0.85) 0%, rgba(16, 42, 74, 0.96) 50%, rgba(10, 28, 52, 0.98) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 10px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .wmp-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: #cfe6ff;
+    }
+
+    .wmp-progress {
+      flex: 1;
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .wmp-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #43bfff, #9ef0ff);
+      border-radius: 3px;
+    }
+
+    .wmp-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .wmp-btn {
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: radial-gradient(circle at 35% 25%, #65b5ff, #1256a0);
+      color: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s, filter 0.15s;
+    }
+
+    .wmp-btn:hover {
+      filter: brightness(1.18);
+      transform: scale(1.05);
+    }
+
+    .wmp-btn.sm {
+      width: 32px;
+      height: 32px;
+      font-size: 13px;
+    }
+
+    .wmp-btn.lg {
+      width: 44px;
+      height: 44px;
+      font-size: 16px;
+    }
+
+    /* Mural de Recados */
+    .mural-wrap {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      background: #f2f6fb;
+    }
+
+    .mural-form {
+      padding: 12px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #e7f0fa 100%);
+      border-bottom: 1px solid #bfd1e5;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .mural-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .mural-input, .mural-textarea {
+      border: 1px solid #9bb2cb;
+      border-radius: 3px;
+      padding: 6px 8px;
+      font-size: 12.5px;
+      background: #fff;
+      color: #162638;
+    }
+
+    .mural-input {
+      flex: 1;
+      min-width: 140px;
+    }
+
+    .mural-textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 58px;
+    }
+
+    .avatar-picker {
+      display: flex;
+      gap: 4px;
+    }
+
+    .avatar-opt {
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      border: 1px solid #b4c8dd;
+      background: #fff;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+    }
+
+    .avatar-opt.selected {
+      border-color: #1e73be;
+      background: #d9ecff;
+      box-shadow: 0 0 0 1px #1e73be;
+    }
+
+    .aero-action-btn {
+      padding: 5px 14px;
+      border-radius: 4px;
+      border: 1px solid #3c7fb1;
+      background: linear-gradient(180deg, #eaf6fd 0%, #bee6fd 49%, #a7d9f5 50%, #cdebfb 100%);
+      color: #0b2d4a;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .aero-action-btn:hover {
+      background: linear-gradient(180deg, #f3fbff 0%, #d2efff 49%, #b4e2fc 50%, #d8f2ff 100%);
+    }
+
+    .aero-action-btn.danger {
+      border-color: #a94442;
+      background: linear-gradient(180deg, #fceaea, #f0baba);
+      color: #7a1f1d;
+    }
+
+    .mural-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mural-card {
+      background: #fff;
+      border: 1px solid #c5d6e8;
+      border-radius: 5px;
+      padding: 10px 12px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .mural-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 5px;
+      background: linear-gradient(180deg, #e7f2ff, #c7e0fc);
+      border: 1px solid #9abce0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .mural-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mural-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11.5px;
+      margin-bottom: 4px;
+      gap: 8px;
+    }
+
+    .mural-author {
+      font-weight: 700;
+      color: #13477c;
+    }
+
+    .mural-date {
+      color: #6b7d90;
+      font-size: 10.5px;
+    }
+
+    .mural-text {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: #1f2b38;
+      word-break: break-word;
+    }
+
+    /* =====================================================================
+       MODAL INTERNO (FOTOS / DETALHES DE PROJETO)
+       ===================================================================== */
+    #modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 900;
+      background: rgba(2, 12, 26, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    #modal-overlay.open {
+      display: flex;
+    }
+
+    #modal-box {
+      width: 100%;
+      max-width: 520px;
+      border-radius: 8px;
+      background: var(--aero-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--aero-border);
+      box-shadow: var(--aero-shadow);
+      padding: 0 6px 6px;
+      overflow: hidden;
+    }
+
+    #modal-inner {
+      background: #fff;
+      border: 1px solid var(--aero-inner-border);
+      padding: 18px;
+      font-size: 13px;
+      line-height: 1.55;
+      color: #1a2838;
+      max-height: 75vh;
+      overflow-y: auto;
+    }
+
+    /* =====================================================================
+       MENU INICIAR DO WINDOWS 7
+       ===================================================================== */
+    #start-menu {
+      position: fixed;
+      left: 6px;
+      bottom: 46px;
+      z-index: 800;
+      width: 392px;
+      max-width: calc(100vw - 12px);
+      border-radius: 8px;
+      padding: 8px;
+      background: linear-gradient(180deg, rgba(16, 46, 82, 0.88) 0%, rgba(12, 34, 62, 0.94) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.62);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(0, 0, 0, 0.5);
+      display: none;
+      gap: 8px;
+    }
+
+    #start-menu.open {
+      display: flex;
+    }
+
+    .start-left {
+      flex: 1.35;
+      background: #fff;
+      border-radius: 5px;
+      border: 1px solid #163759;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .start-apps {
+      flex: 1;
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .start-app-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 9px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12.5px;
+      color: #162230;
+      border: 1px solid transparent;
+    }
+
+    .start-app-item:hover {
+      background: linear-gradient(180deg, #edf6ff 0%, #cce6ff 100%);
+      border-color: #93c4f2;
+    }
+
+    .start-search {
+      padding: 8px;
+      background: linear-gradient(180deg, #eaf1f8 0%, #d4e1ee 100%);
+      border-top: 1px solid #c0cfe0;
+    }
+
+    .start-search input {
+      width: 100%;
+      padding: 5px 8px;
+      font-size: 12px;
+      border: 1px solid #8ea6bf;
+      border-radius: 2px;
+      font-style: italic;
+      outline: none;
+    }
+
+    .start-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      color: #fff;
+      padding: 4px 4px 2px;
+      position: relative;
+    }
+
+    .start-user {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .start-user-frame {
+      width: 58px;
+      height: 58px;
+      margin-top: -26px;
+      border-radius: 6px;
+      border: 2px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.55);
+      background: linear-gradient(135deg, #2779bd, #103b66);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+    }
+
+    .start-user-name {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    .start-link {
+      padding: 7px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      cursor: pointer;
+      color: #f0f7ff;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+      border: 1px solid transparent;
+    }
+
+    .start-link:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.08));
+      border-color: rgba(255, 255, 255, 0.38);
+    }
+
+    .start-shutdown-wrap {
+      margin-top: auto;
+      padding-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .shutdown-btn {
+      padding: 5px 14px;
+      font-size: 12px;
+      color: #fff;
+      border-radius: 4px;
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: linear-gradient(180deg, rgba(160, 195, 230, 0.45) 0%, rgba(40, 75, 115, 0.78) 50%, rgba(20, 48, 82, 0.92) 100%);
+      cursor: pointer;
+    }
+
+    .shutdown-btn:hover {
+      background: linear-gradient(180deg, rgba(190, 220, 250, 0.65) 0%, rgba(60, 110, 165, 0.9) 50%, rgba(30, 68, 112, 0.98) 100%);
+    }
+
+    /* =====================================================================
+       BARRA DE TAREFAS (TASKBAR) AERO GLASS
+       ===================================================================== */
+    #taskbar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 44px;
+      z-index: 700;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.26) 0%, rgba(16, 46, 78, 0.68) 18%, rgba(8, 28, 52, 0.82) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid rgba(255, 255, 255, 0.52);
+      box-shadow: 0 -2px 14px rgba(0, 0, 0, 0.45);
+      padding-left: 4px;
+    }
+
+    /* Orbe do Menu Iniciar */
+    #start-orb {
+      width: 46px;
+      height: 46px;
+      margin-top: -6px;
+      margin-right: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: radial-gradient(circle at 50% 20%, #86d8ff 0%, #1979c2 46%, #073262 78%, #041d3c 100%);
+      box-shadow: 0 0 12px rgba(72, 188, 255, 0.55), 0 3px 8px rgba(0, 0, 0, 0.55);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s, box-shadow 0.2s, filter 0.2s;
+    }
+
+    #start-orb:hover {
+      filter: brightness(1.16);
+      box-shadow: 0 0 18px rgba(110, 215, 255, 0.92), 0 3px 10px rgba(0, 0, 0, 0.55);
+    }
+
+    #taskbar-apps {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      overflow-x: auto;
+      height: 100%;
+    }
+
+    .task-icon {
+      width: 48px;
+      height: 38px;
+      border-radius: 4px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+      flex-shrink: 0;
+    }
+
+    .task-icon:hover {
+      background: radial-gradient(circle at 50% 80%, rgba(120, 210, 255, 0.62), rgba(255, 255, 255, 0.18));
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
+    .task-icon.running {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.34);
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.15) inset;
+    }
+
+    .task-icon.active {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.38), rgba(145, 210, 255, 0.25));
+      border-color: rgba(255, 255, 255, 0.78);
+      box-shadow: 0 0 12px rgba(120, 205, 255, 0.5) inset;
+    }
+
+    /* Bandeja do Sistema */
+    #system-tray {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      height: 100%;
+      padding-left: 10px;
+      color: #fff;
+      font-size: 11.5px;
+      flex-shrink: 0;
+    }
+
+    .tray-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0.9;
+      cursor: pointer;
+    }
+
+    .tray-icon:hover {
+      opacity: 1;
+    }
+
+    #tray-clock {
+      text-align: center;
+      line-height: 1.25;
+      padding: 0 6px;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+      font-size: 11.5px;
+    }
+
+    #show-desktop-btn {
+      width: 14px;
+      height: 100%;
+      border-left: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #show-desktop-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* =====================================================================
+       TELA DE DESLIGAMENTO NOSTÁLGICA
+       ===================================================================== */
+    #shutdown-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: radial-gradient(circle at center, #0e58a8 0%, #06254d 70%, #021024 100%);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      color: #fff;
+      text-align: center;
+    }
+
+    #shutdown-screen.open {
+      display: flex;
+    }
+
+    .spinner {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.25);
+      border-top-color: #7ee3ff;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Responsividade mobile */
+    @media (max-width: 720px) {
+      #gadgets-area {
+        display: none;
+      }
+      .window {
+        left: 6px !important;
+        width: calc(100vw - 12px) !important;
+        top: 10px !important;
+        max-height: calc(100vh - 60px);
+      }
+      #assistant-bubble {
+        width: calc(100vw - 24px);
+        right: 12px;
+      }
+    }
+  /* ===== AJUSTES AERO + TELA INICIAL + PROTETOR ===== */
+.window{border-color:rgba(255,255,255,.85);box-shadow:0 0 0 1px rgba(0,0,0,.55),0 0 18px rgba(120,200,255,.35),0 18px 45px rgba(0,12,32,.55),inset 0 0 0 1px rgba(255,255,255,.45)}
+.window::after{content:"";position:absolute;left:-15%;top:-30%;width:55%;height:130%;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.3) 48%,rgba(255,255,255,.04) 57%,transparent 59%);transform:skewX(-8deg);pointer-events:none;z-index:1}
+.window.inactive{box-shadow:0 0 0 1px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.25)}
+#taskbar::before{content:"";position:absolute;left:0;right:0;top:0;height:50%;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.02));pointer-events:none}
+.task-icon.running::after{content:"";position:absolute;left:6px;right:6px;bottom:1px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#bfe9ff,transparent)}
+#boot{position:fixed;inset:0;z-index:3000;background:radial-gradient(circle at 50% 45%,#0c4a8f,#020b1a 75%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#fff;font-size:20px;font-weight:300;transition:opacity .6s;cursor:pointer}
+#boot.off{opacity:0;pointer-events:none}
+.boot-orb{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 50% 22%,#9fe3ff,#1979c2 50%,#052a55);box-shadow:0 0 40px #3db8ff;animation:pulse 1.6s ease-in-out infinite}
+.boot-bar{width:220px;height:8px;border:1px solid rgba(255,255,255,.6);border-radius:4px;overflow:hidden}
+.boot-bar i{display:block;height:100%;width:40%;background:linear-gradient(90deg,transparent,#7fe0ff,transparent);animation:slide 1.2s linear infinite}
+@keyframes pulse{50%{transform:scale(1.08);filter:brightness(1.25)}}
+@keyframes slide{from{margin-left:-40%}to{margin-left:100%}}
+#saver{position:fixed;inset:0;z-index:2500;background:#000;display:none;overflow:hidden;cursor:none}
+#saver.on{display:block}
+#saver-logo{position:absolute;width:260px;color:#7fd4ff;font-size:26px;text-shadow:0 0 18px #2aa8ff;animation:bx 11s linear infinite alternate,by 7s linear infinite alternate}
+@keyframes bx{from{left:0}to{left:calc(100% - 260px)}}
+@keyframes by{from{top:0}to{top:calc(100% - 80px)}}
+
+  /* ===== ESTÉTICA WINDOWS 7 (AERO PEEK / HARMONY) ===== */
+#desktop{background:radial-gradient(ellipse at 45% 55%,#35b8ff 0%,#1583e0 35%,#0a4fa8 70%,#052d6b 100%)!important}
+#desktop::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:linear-gradient(115deg,transparent 12%,rgba(255,255,255,.10) 16%,transparent 22%,transparent 38%,rgba(255,255,255,.14) 42%,transparent 50%,transparent 66%,rgba(255,255,255,.09) 70%,transparent 76%)}
+.window{background:rgba(120,185,235,.38)!important}
+#taskbar{background:linear-gradient(180deg,rgba(150,200,240,.5),rgba(30,70,120,.55) 50%,rgba(10,35,70,.72))!important}
+.task-icon{width:52px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,.04));border-color:rgba(255,255,255,.35)}
+.task-icon img,.desktop-icon .icon-graphic img,.start-app-item img{max-width:100%;max-height:100%;object-fit:contain}
+#show-desktop-btn{position:relative}
+#show-desktop-btn:hover::after{content:"Mostrar área de trabalho";position:absolute;bottom:50px;right:0;white-space:nowrap;background:#fff;color:#222;border:1px solid #888;padding:3px 8px;font-size:12px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.peek .window{background:rgba(190,225,255,.10)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;border:1px solid rgba(255,255,255,.85)!important;box-shadow:0 0 0 1px rgba(30,70,120,.55)!important}
+.peek .window>*,.peek .window::before,.peek .window::after{opacity:0!important}
+.window>*{transition:opacity .25s}
+
+  /* ===== WALLPAPER DO USUÁRIO ===== */
+#desktop{background:#0a4fa8 url(assets/wallpaper.jpg) center/cover no-repeat!important}
+#desktop::before,#wallpaper-svg{display:none!important}
+  </style>
+</head>
+<body>
+
+  <!-- ÁREA DE TRABALHO PRINCIPAL -->
+  <div id="desktop">
+    <!-- Papel de Parede SVG inspirado no Windows 7 Harmony -->
+    <svg id="wallpaper-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ribbon1" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#9cf2ff" stop-opacity="0.55" />
+          <stop offset="50%" stop-color="#2bb8ff" stop-opacity="0.22" />
+          <stop offset="100%" stop-color="#0b4e9c" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="ribbon2" x1="100%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#c8ffff" stop-opacity="0.38" />
+          <stop offset="55%" stop-color="#2396e6" stop-opacity="0.16" />
+          <stop offset="100%" stop-color="#062c66" stop-opacity="0" />
+        </linearGradient>
+        <radialGradient id="glowCenter" cx="50%" cy="48%" r="36%">
+          <stop offset="0%" stop-color="#d8fbff" stop-opacity="0.55" />
+          <stop offset="45%" stop-color="#45c8ff" stop-opacity="0.2" />
+          <stop offset="100%" stop-color="#062c66" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="720" cy="430" r="360" fill="url(#glowCenter)" />
+      <path d="M -100,660 C 260,340 520,760 880,380 C 1140,120 1320,260 1560,180 L 1560,420 C 1220,560 980,260 720,540 C 420,860 160,520 -100,760 Z" fill="url(#ribbon1)" />
+      <path d="M -120,280 C 240,140 520,560 900,480 C 1180,420 1340,620 1560,540 L 1560,780 C 1240,860 980,580 700,620 C 380,660 140,360 -120,440 Z" fill="url(#ribbon2)" />
+      <!-- Pequenos brilhos suaves -->
+      <circle cx="480" cy="260" r="6" fill="#d8fbff" opacity="0.35" />
+      <circle cx="960" cy="310" r="4" fill="#d8fbff" opacity="0.45" />
+      <circle cx="840" cy="540" r="5" fill="#a8eeff" opacity="0.3" />
+      <circle cx="590" cy="480" r="3" fill="#ffffff" opacity="0.4" />
+    </svg>
+
+    <!-- ÍCONES DA ÁREA DE TRABALHO -->
+    <div id="desktop-icons">
+      <!-- Lixeira (Aero Glass) -->
+      <div class="desktop-icon" data-app="lixeira" tabindex="0">
+        <div class="icon-graphic">
+          <svg viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="binGlass" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#d8f0ff" stop-opacity="0.72"/>
+                <stop offset="35%" stop-color="#8bc6ec" stop-opacity="0.38"/>
+                <stop offset="68%" stop-color="#e8f7ff" stop-opacity="0.58"/>
+                <stop offset="100%" stop-color="#5c9ac4" stop-opacity="0.65"/>
+              </linearGradient>
+              <linearGradient id="binRim" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#9cb4c7"/>
+                <stop offset="30%" stop-color="#f2f9ff"/>
+                <stop offset="70%" stop-color="#a8c0d4"/>
+                <stop offset="100%" stop-color="#60778a"/>
+              </linearGradient>
+              <linearGradient id="binInside" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#3c6687"/>
+                <stop offset="100%" stop-color="#7eb1d6" stop-opacity="0.4"/>
+              </linearGradient>
+            </defs>
+            <!-- Sombra base -->
+            <ellipse cx="24" cy="43" rx="11" ry="2.5" fill="rgba(0,0,0,0.32)"/>
+            <!-- Corpo traseiro de vidro -->
+            <path d="M12 11 L15.5 41 C15.8 42.8 32.2 42.8 32.5 41 L36 11 Z" fill="url(#binGlass)" stroke="#6895b5" stroke-width="1.2"/>
+            <!-- Interior escuro suave -->
+            <ellipse cx="24" cy="11" rx="12" ry="4" fill="url(#binInside)" stroke="url(#binRim)" stroke-width="2"/>
+            <!-- Vincos/reflexos verticais do vidro Aero -->
+            <path d="M16.5 14 L18.5 40" stroke="rgba(255,255,255,0.68)" stroke-width="2" stroke-linecap="round"/>
+            <path d="M22.5 15 L23.2 41" stroke="rgba(255,255,255,0.28)" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M29.5 15 L28 40" stroke="rgba(255,255,255,0.52)" stroke-width="1.8" stroke-linecap="round"/>
+            <!-- Anel inferior metálico -->
+            <path d="M15.8 39.5 Q24 43 32.2 39.5" fill="none" stroke="rgba(255,255,255,0.75)" stroke-width="1.3"/>
+            <!-- Aro superior brilhante -->
+            <ellipse cx="24" cy="11" rx="12" ry="3.8" fill="none" stroke="#ffffff" stroke-opacity="0.7" stroke-width="0.9"/>
+          </svg>
+        </div>
+        <span class="icon-label">Lixeira</span>
+      </div>
+
+      <!-- Fotografias (Pasta Amarela Windows 7 com paisagem saindo) -->
+      <div class="desktop-icon" data-app="fotografias" tabindex="0">
+        <div class="icon-graphic">
+          <svg viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fBackPic" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f7da72"/>
+                <stop offset="100%" stop-color="#d89d22"/>
+              </linearGradient>
+              <linearGradient id="fFrontPic" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffe999" stop-opacity="0.92"/>
+                <stop offset="48%" stop-color="#f7c948" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#d99414"/>
+              </linearGradient>
+              <linearGradient id="skyPic" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#48b3ff"/>
+                <stop offset="100%" stop-color="#bce8ff"/>
+              </linearGradient>
+              <linearGradient id="hillPic" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#7cd43c"/>
+                <stop offset="100%" stop-color="#2f851e"/>
+              </linearGradient>
+            </defs>
+            <!-- Sombra -->
+            <ellipse cx="25" cy="41.5" rx="18" ry="2.8" fill="rgba(0,0,0,0.28)"/>
+            <!-- Aba traseira da pasta -->
+            <path d="M5 13 L5 39 L37 39 L40 16 L20 16 L17 12 Z" fill="url(#fBackPic)" stroke="#a6720c" stroke-width="1"/>
+            <!-- Foto saindo de dentro (inclinada) -->
+            <g transform="rotate(-7 24 22)">
+              <rect x="13" y="8" width="23" height="19" rx="1" fill="#ffffff" stroke="#859bb0" stroke-width="0.9"/>
+              <rect x="15" y="10" width="19" height="14" fill="url(#skyPic)"/>
+              <circle cx="29" cy="14" r="2.2" fill="#ffe66d"/>
+              <path d="M15 24 Q20 17 25 21 T34 19 L34 24 Z" fill="url(#hillPic)"/>
+            </g>
+            <!-- Capa frontal translúcida em perspectiva diagonal -->
+            <path d="M5 39 L10 19 L43 19 L37.5 39 Z" fill="url(#fFrontPic)" stroke="#b3780e" stroke-width="1"/>
+            <!-- Brilho vítreo superior -->
+            <path d="M10.8 20 L41.8 20 L39.8 27.5 Q25 26 9 29 Z" fill="rgba(255,255,255,0.42)"/>
+            <line x1="10.2" y1="20.2" x2="42.2" y2="20.2" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="icon-label">Fotografias</span>
+      </div>
+
+      <!-- Projetos (Pasta Amarela Windows 7 com folhas/código saindo) -->
+      <div class="desktop-icon" data-app="projetos" tabindex="0">
+        <div class="icon-graphic">
+          <svg viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fBackProj" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#f7da72"/>
+                <stop offset="100%" stop-color="#d89d22"/>
+              </linearGradient>
+              <linearGradient id="fFrontProj" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffe999" stop-opacity="0.92"/>
+                <stop offset="48%" stop-color="#f7c948" stop-opacity="0.95"/>
+                <stop offset="100%" stop-color="#d99414"/>
+              </linearGradient>
+              <linearGradient id="paperGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#d8e9f7"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="25" cy="41.5" rx="18" ry="2.8" fill="rgba(0,0,0,0.28)"/>
+            <!-- Aba traseira -->
+            <path d="M5 13 L5 39 L37 39 L40 16 L20 16 L17 12 Z" fill="url(#fBackProj)" stroke="#a6720c" stroke-width="1"/>
+            <!-- Folha de código / documento saindo -->
+            <g transform="rotate(6 25 22)">
+              <rect x="14" y="7" width="21" height="22" rx="1" fill="url(#paperGrad)" stroke="#7c96b0" stroke-width="0.9"/>
+              <path d="M17.5 12 H31.5 M17.5 15.5 H28 M17.5 19 H31" stroke="#3b78b8" stroke-width="1.3" stroke-linecap="round"/>
+              <path d="M17.5 22.5 H25" stroke="#85a1bd" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <!-- Segunda folha branca -->
+            <g transform="rotate(-4 23 22)">
+              <rect x="12" y="10" width="20" height="19" rx="1" fill="#ffffff" stroke="#8aa3bd" stroke-width="0.8"/>
+              <path d="M15.5 14.5 H28.5 M15.5 18 H26" stroke="#538ec7" stroke-width="1.2" stroke-linecap="round"/>
+            </g>
+            <!-- Capa frontal translúcida -->
+            <path d="M5 39 L10 19 L43 19 L37.5 39 Z" fill="url(#fFrontProj)" stroke="#b3780e" stroke-width="1"/>
+            <path d="M10.8 20 L41.8 20 L39.8 27.5 Q25 26 9 29 Z" fill="rgba(255,255,255,0.42)"/>
+            <line x1="10.2" y1="20.2" x2="42.2" y2="20.2" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="icon-label">Projetos</span>
+      </div>
+
+      <!-- Bloco de Notas (Caderno azul-esverdeado em espiral inclinado Windows 7) -->
+      <div class="desktop-icon" data-app="sobre" tabindex="0">
+        <div class="icon-graphic">
+          <svg viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="npCover" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#69d2e7"/>
+                <stop offset="50%" stop-color="#2994b2"/>
+                <stop offset="100%" stop-color="#175973"/>
+              </linearGradient>
+              <linearGradient id="npPage" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="100%" stop-color="#e3f0f7"/>
+              </linearGradient>
+            </defs>
+            <g transform="rotate(-11 24 25)">
+              <!-- Sombra -->
+              <rect x="11" y="9" width="28" height="33" rx="2" fill="rgba(0,0,0,0.28)"/>
+              <!-- Capa azul-esverdeada glossy -->
+              <rect x="9" y="7" width="28" height="33" rx="2" fill="url(#npCover)" stroke="#11465c" stroke-width="1.1"/>
+              <!-- Páginas brancas internas -->
+              <rect x="11" y="9" width="24" height="29" rx="1" fill="url(#npPage)" stroke="#88afc4" stroke-width="0.7"/>
+              <!-- Linhas sutis -->
+              <path d="M14 16 H32 M14 20 H32 M14 24 H32 M14 28 H28 M14 32 H30" stroke="#7fb3cf" stroke-width="1.1" stroke-linecap="round"/>
+              <!-- Faixa glossy superior -->
+              <rect x="9" y="7" width="28" height="6" rx="1.5" fill="url(#npCover)"/>
+              <path d="M10 8 H36 V10.5 H10 Z" fill="rgba(255,255,255,0.45)"/>
+              <!-- Argolas espirais metálicas -->
+              <g fill="none" stroke="#dcebf5" stroke-width="1.6" stroke-linecap="round">
+                <path d="M13 5 C12 7 12 9 13 10.5"/>
+                <path d="M18 5 C17 7 17 9 18 10.5"/>
+                <path d="M23 5 C22 7 22 9 23 10.5"/>
+                <path d="M28 5 C27 7 27 9 28 10.5"/>
+                <path d="M33 5 C32 7 32 9 33 10.5"/>
+              </g>
+            </g>
+          </svg>
+        </div>
+        <span class="icon-label">Sobre_mim.txt</span>
+      </div>
+
+      <!-- Windows Media Player 12 -->
+      <div class="desktop-icon" data-app="media" tabindex="0">
+        <div class="icon-graphic">
+          <svg viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wmpOuter" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#87dcff"/>
+                <stop offset="45%" stop-color="#228ce0"/>
+                <stop offset="100%" stop-color="#0d4785"/>
+              </linearGradient>
+              <linearGradient id="wmpOrange" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#ffc352"/>
+                <stop offset="100%" stop-color="#e35b00"/>
+              </linearGradient>
+              <radialGradient id="wmpCore" cx="38%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#7be0ff"/>
+                <stop offset="55%" stop-color="#1976d2"/>
+                <stop offset="100%" stop-color="#0a3b75"/>
+              </radialGradient>
+            </defs>
+            <ellipse cx="24" cy="42.5" rx="13" ry="2.2" fill="rgba(0,0,0,0.32)"/>
+            <!-- Anel externo azul glossy -->
+            <circle cx="24" cy="23.5" r="18" fill="url(#wmpOuter)" stroke="#0e457d" stroke-width="1"/>
+            <!-- Arco laranja característico do WMP -->
+            <path d="M9 17 A17 17 0 0 1 25 6.5 L25 11.5 A12 12 0 0 0 13.5 19 Z" fill="url(#wmpOrange)"/>
+            <path d="M39 30 A17 17 0 0 1 23 40.5 L23 35.5 A12 12 0 0 0 34.5 28 Z" fill="url(#wmpOrange)"/>
+            <!-- Núcleo interno azul -->
+            <circle cx="24" cy="23.5" r="12.5" fill="url(#wmpCore)" stroke="rgba(255,255,255,0.65)" stroke-width="1.2"/>
+            <!-- Reflexo vítreo superior -->
+            <path d="M13 19.5 A11.5 11.5 0 0 1 35 19.5 Q24 23 13 19.5 Z" fill="rgba(255,255,255,0.42)"/>
+            <!-- Triângulo Play branco -->
+            <polygon points="20.5,16.5 31.5,23.5 20.5,30.5" fill="#ffffff" stroke="rgba(10,55,105,0.35)" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <span class="icon-label">Media Player</span>
+      </div>
+
+      <!-- Mural de Recados (Balão de chat Aero Glass / Windows Live) -->
+      <div class="desktop-icon" data-app="mural" tabindex="0">
+        <div class="icon-graphic">
+          <svg viewBox="0 0 48 48" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="chatBubble" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#8fe8ff"/>
+                <stop offset="48%" stop-color="#29a7e8"/>
+                <stop offset="100%" stop-color="#0d63a8"/>
+              </linearGradient>
+              <linearGradient id="chatBack" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#b7f092"/>
+                <stop offset="100%" stop-color="#3a9e2b"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="24" cy="41.5" rx="14" ry="2.2" fill="rgba(0,0,0,0.28)"/>
+            <!-- Segundo balão verde (estilo Messenger) atrás -->
+            <path d="M22 8 H40 A4 4 0 0 1 44 12 V24 A4 4 0 0 1 40 28 H38 V33 L32 28 H22 A4 4 0 0 1 18 24 V12 A4 4 0 0 1 22 8 Z" fill="url(#chatBack)" stroke="#246b1a" stroke-width="1"/>
+            <!-- Balão principal azul/ciano brilhante -->
+            <path d="M8 14 H30 A4 4 0 0 1 34 18 V30 A4 4 0 0 1 30 34 H18 L11 40 V34 H8 A4 4 0 0 1 4 30 V18 A4 4 0 0 1 8 14 Z" fill="url(#chatBubble)" stroke="#0d4b7d" stroke-width="1"/>
+            <!-- Reflexo vítreo superior -->
+            <path d="M6 18 A2.5 2.5 0 0 1 8.5 15.5 H29.5 A2.5 2.5 0 0 1 32 18 V21.5 Q19 24 6 21.5 Z" fill="rgba(255,255,255,0.45)"/>
+            <!-- Linhas de texto brancas -->
+            <path d="M10 23.5 H27 M10 28 H22" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="icon-label">Mural de Recados</span>
+      </div>
+    </div>
+
+    <!-- GADGETS DA ÁREA DE TRABALHO -->
+    <aside id="gadgets-area" aria-label="Gadgets do Windows">
+      <!-- Relógio Analógico -->
+      <div class="gadget" id="gadget-clock" title="Relógio">
+        <svg id="analog-clock" viewBox="0 0 120 120" width="112" height="112">
+          <circle cx="60" cy="60" r="56" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="2"/>
+          <g id="clock-marks"></g>
+          <line id="hand-hour" x1="60" y1="60" x2="60" y2="30" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+          <line id="hand-min" x1="60" y1="60" x2="60" y2="20" stroke="#dff4ff" stroke-width="2.8" stroke-linecap="round"/>
+          <line id="hand-sec" x1="60" y1="68" x2="60" y2="16" stroke="#ff6b57" stroke-width="1.6" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="4" fill="#ffffff"/>
+        </svg>
+      </div>
+
+      <!-- Medidor de Sistema -->
+      <div class="gadget" id="gadget-meter" title="Status do Sistema">
+        <div class="meter-title">
+          <span>Sistema</span>
+          <span>Aero</span>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>CPU</span><span id="cpu-val">18%</span></div>
+          <div class="meter-bar"><div class="meter-fill cpu" id="cpu-fill" style="width:18%"></div></div>
+        </div>
+        <div class="meter-row">
+          <div class="meter-label"><span>RAM</span><span id="ram-val">46%</span></div>
+          <div class="meter-bar"><div class="meter-fill ram" id="ram-fill" style="width:46%"></div></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- DICA RÁPIDA / ASSISTENTE -->
+    <div id="assistant-bubble">
+      <div class="bubble-header">
+        <span>Bem-vindo ao Windows 7</span>
+        <button id="assistant-close" title="Fechar dica">&times;</button>
+      </div>
+      <div>
+        Olá! Este é o portfólio interativo de <strong>Mailon Albuquerque Guimarães</strong>. Clique nos ícones ou use o menu <strong>Iniciar</strong> para explorar:
+      </div>
+      <div class="bubble-actions">
+        <button class="bubble-btn" data-open="sobre">Sobre mim</button>
+        <button class="bubble-btn" data-open="projetos">Projetos</button>
+        <button class="bubble-btn" data-open="media">Tocar música</button>
+        <button class="bubble-btn" data-open="mural">Deixar recado</button>
+      </div>
+    </div>
+
+    <!-- JANELAS DINÂMICAS SERÃO INSERIDAS AQUI -->
+    <div id="windows-layer"></div>
+
+    <!-- MODAL INTERNO (FOTOS & PROJETOS) -->
+    <div id="modal-overlay">
+      <div id="modal-box">
+        <div class="window-titlebar">
+          <div class="window-title" id="modal-title">Detalhes</div>
+          <div class="window-controls">
+            <button class="win-btn close" id="modal-close" title="Fechar">✕</button>
+          </div>
+        </div>
+        <div id="modal-inner"></div>
+      </div>
+    </div>
+
+    <!-- MENU INICIAR -->
+    <div id="start-menu">
+      <div class="start-left">
+        <div class="start-apps" id="start-apps-list">
+          <div class="start-app-item" data-open="sobre"><span class="si-icon" data-si="sobre"></span><span>Sobre_mim.txt</span></div>
+          <div class="start-app-item" data-open="projetos"><span class="si-icon" data-si="projetos"></span><span>Projetos</span></div>
+          <div class="start-app-item" data-open="fotografias"><span class="si-icon" data-si="fotografias"></span><span>Fotografias</span></div>
+          <div class="start-app-item" data-open="media"><span class="si-icon" data-si="media"></span><span>Windows Media Player</span></div>
+          <div class="start-app-item" data-open="mural"><span class="si-icon" data-si="mural"></span><span>Mural de Recados</span></div>
+          <div class="start-app-item" data-open="lixeira"><span class="si-icon" data-si="lixeira"></span><span>Lixeira</span></div>
+          <div class="start-app-item" id="show-tip-btn">
+            <svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="10" fill="#2a8fd6" stroke="#0d4e80"/><path d="M12 7v6M12 16v1" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>
+            <span>Mostrar dica rápida</span>
+          </div>
+        </div>
+        <div class="start-search">
+          <input type="text" id="start-search-input" placeholder="Pesquisar programas..." />
+        </div>
+      </div>
+      <div class="start-right">
+        <div class="start-user">
+          <div class="start-user-frame">
+            <svg viewBox="0 0 48 48" width="42" height="42">
+              <circle cx="24" cy="18" r="9" fill="#e6f3ff"/>
+              <path d="M8 42 C8 31 15 27 24 27 C33 27 40 31 40 42" fill="#e6f3ff"/>
+            </svg>
+          </div>
+          <div class="start-user-name">Mailon</div>
+        </div>
+        <div class="start-link" data-open="projetos">Documentos</div>
+        <div class="start-link" data-open="fotografias">Imagens</div>
+        <div class="start-link" data-open="media">Músicas</div>
+        <div class="start-link" data-open="mural">Mural de Recados</div>
+        <div class="start-shutdown-wrap">
+          <button class="shutdown-btn" id="shutdown-btn">Desligar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BARRA DE TAREFAS -->
+    <footer id="taskbar">
+      <!-- Orbe do Menu Iniciar Windows 7 (3D Glossy) -->
+      <button id="start-orb" title="Iniciar" aria-label="Menu Iniciar">
+        <svg viewBox="0 0 40 40" width="40" height="40" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="orbBase" cx="50%" cy="62%" r="55%">
+              <stop offset="0%" stop-color="#33b5ff"/>
+              <stop offset="48%" stop-color="#0b5599"/>
+              <stop offset="82%" stop-color="#042245"/>
+              <stop offset="100%" stop-color="#010e1f"/>
+            </radialGradient>
+            <radialGradient id="orbGloss" cx="50%" cy="18%" r="45%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.88)"/>
+              <stop offset="55%" stop-color="rgba(180,232,255,0.28)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </radialGradient>
+          </defs>
+          <circle cx="20" cy="20" r="18.5" fill="url(#orbBase)" stroke="rgba(255,255,255,0.6)" stroke-width="1"/>
+          <!-- Bandeira do Windows com curvatura glossy -->
+          <g transform="translate(0.5, 0.5)">
+            <path d="M9.5 13.8 C13 11.4 16.5 12 19.2 13.4 V20.2 C16.5 18.8 13 18.2 9.5 20.6 Z" fill="#f35325"/>
+            <path d="M20.6 14 C23.3 15.4 26.8 15.9 30.2 13.6 V20.3 C26.8 22.6 23.3 22.1 20.6 20.7 Z" fill="#81bc06"/>
+            <path d="M9.5 22 C13 19.6 16.5 20.2 19.2 21.6 V28.3 C16.5 26.9 13 26.3 9.5 28.7 Z" fill="#05a6f0"/>
+            <path d="M20.6 22.2 C23.3 23.6 26.8 24.1 30.2 21.8 V28.5 C26.8 30.8 23.3 30.3 20.6 28.9 Z" fill="#ffba08"/>
+          </g>
+          <!-- Reflexo de vidro superior -->
+          <ellipse cx="20" cy="11.5" rx="13.5" ry="7.8" fill="url(#orbGloss)"/>
+        </svg>
+      </button>
+
+      <div id="taskbar-apps">
+        <div class="task-icon" data-task="fotografias" title="Fotografias"><span class="si-icon" data-si="fotografias"></span></div>
+        <div class="task-icon" data-task="projetos" title="Projetos"><span class="si-icon" data-si="projetos"></span></div>
+        <div class="task-icon" data-task="sobre" title="Sobre_mim.txt"><span class="si-icon" data-si="sobre"></span></div>
+        <div class="task-icon" data-task="media" title="Windows Media Player"><span class="si-icon" data-si="media"></span></div>
+        <div class="task-icon" data-task="mural" title="Mural de Recados"><span class="si-icon" data-si="mural"></span></div>
+      </div>
+
+      <div id="system-tray">
+        <!-- Ícone de Som SVG estilo Windows 7 -->
+        <div class="tray-icon" id="tray-sound" title="Som (clique para alternar)">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M4 9H8L13 5V19L8 15H4V9Z" fill="#e6f4ff" stroke="rgba(0,0,0,0.45)" stroke-width="0.9"/>
+            <path id="sound-wave-1" d="M16 9.5C17 10.5 17 13.5 16 14.5" stroke="#e6f4ff" stroke-width="1.6" stroke-linecap="round"/>
+            <path id="sound-wave-2" d="M18.5 7C20.8 9.3 20.8 14.7 18.5 17" stroke="#e6f4ff" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <!-- Ícone de Rede SVG estilo Windows 7 -->
+        <div class="tray-icon" title="Rede: Conectado">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="#e6f4ff" xmlns="http://www.w3.org/2000/svg">
+            <rect x="3" y="15" width="3" height="5" rx="0.6"/>
+            <rect x="8" y="12" width="3" height="8" rx="0.6"/>
+            <rect x="13" y="8" width="3" height="12" rx="0.6"/>
+            <rect x="18" y="4" width="3" height="16" rx="0.6"/>
+          </svg>
+        </div>
+        <!-- Ícone Central de Ações (Bandeirinha branca Windows 7) -->
+        <div class="tray-icon" title="Central de Ações: Tudo OK">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M6 4V20" stroke="#e6f4ff" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M6 5C9 3.5 13 6.5 18 5V13C13 14.5 9 11.5 6 13Z" fill="#e6f4ff" stroke="rgba(0,0,0,0.35)" stroke-width="0.6"/>
+          </svg>
+        </div>
+        <div id="tray-clock">
+          <div id="clock-time">00:00</div>
+          <div id="clock-date">01/01/2026</div>
+        </div>
+        <div id="show-desktop-btn" title="Mostrar Área de Trabalho"></div>
+      </div>
+    </footer>
+
+    <!-- TELA DE DESLIGAMENTO -->
+    <div id="shutdown-screen">
+      <div class="spinner"></div>
+      <div style="font-size:20px; font-weight:300;">Encerrando o Windows...</div>
+      <button class="aero-action-btn" id="restart-btn" style="margin-top:8px;">Ligar novamente</button>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       DADOS DO PORTFÓLIO
+       ===================================================================== */
+    const PROJECTS_DATA = [
+      {
+        id: "crm-camc",
+        name: "CRM - CAMC Atendimento ao Cliente",
+        tag: "Sistema Web / Desktop",
+        desc: "Sistema CRM completo voltado para o gerenciamento de atendimento ao cliente da CAMC, com organização de chamados, histórico de interações e acompanhamento de status em tempo real.",
+        tech: "Python, Banco de Dados, Interface Moderna"
+      },
+      {
+        id: "kivymd-scripts",
+        name: "Scripts Python & KivyMD",
+        tag: "Automação & Mobile",
+        desc: "Coleção de scripts e protótipos desenvolvidos em Python com KivyMD para criação de interfaces responsivas, automação de tarefas e utilitários de produtividade.",
+        tech: "Python 3, KivyMD, SQLite"
+      },
+      {
+        id: "win7-portfolio",
+        name: "Portfólio Windows 7 Aero",
+        tag: "Front-end",
+        desc: "Este site pessoal interativo inspirado na estética Aero Glass do Windows 7, construído em arquivo único HTML/CSS/JS puro e pronto para hospedagem na Vercel.",
+        tech: "HTML5, CSS3, JavaScript, Web Audio API"
+      }
+    ];
+
+    const PHOTOS_DATA = [
+      { id: "p1", title: "Entardecer na Paraíba", grad: "linear-gradient(135deg, #ff9966, #ff5e62)", note: "Registro nostálgico em Campina Grande - PB." },
+      { id: "p2", title: "Setup Noturno", grad: "linear-gradient(135deg, #0f2027, #203a43, #2c5364)", note: "Ambiente de estudos e código com luz suave." },
+      { id: "p3", title: "Céu Azul Aero", grad: "linear-gradient(135deg, #36d1dc, #5b86e5)", note: "Inspiração direta para as cores do tema Harmony." },
+      { id: "p4", title: "Café & Código", grad: "linear-gradient(135deg, #614385, #516395)", note: "Combinação clássica para projetos em Python." }
+    ];
+
+    const PLAYLIST = [
+      { title: "Harmony Breeze (Synth)", artist: "Windows 7 Nostalgia", duration: 90, notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63] },
+      { title: "Aero Glass Dreams", artist: "Mailon FM", duration: 75, notes: [293.66, 349.23, 440.00, 587.33, 440.00, 349.23] },
+      { title: "Campina Midnight", artist: "Lo-Fi Retro", duration: 110, notes: [220.00, 261.63, 329.63, 392.00, 329.63, 261.63] }
+    ];
+
+    const SOBRE_TEXT = `============================================================
+  SOBRE_MIM.TXT — Mailon Albuquerque Guimarães
+============================================================
+
+Olá! Seja muito bem-vindo ao meu espaço pessoal inspirado
+no clássico Windows 7 Aero Glass.
+
+> Nome: Mailon Albuquerque Guimarães
+> Formação: Estudante de Análise e Desenvolvimento de Sistemas
+> Localização: Campina Grande - PB, Brasil
+
+Sobre mim:
+Gosto de desenvolver soluções práticas e interfaces que
+conectam tecnologia com uma boa experiência de uso — desde
+sistemas de gestão (como o CRM - CAMC Atendimento ao Cliente)
+até scripts de automação e aplicativos com Python e KivyMD.
+
+Também sou fã da estética nostálgica dos sistemas operacionais
+clássicos. Este site foi feito para unir esse visual à minha
+vitrine de projetos, fotos, músicas e um Mural de Recados.
+
+Fique à vontade para explorar as janelas e deixar um recado!
+`;
+
+    /* =====================================================================
+       GERENCIADOR DE ESTADO DAS JANELAS + ÍCONES SVG DO WINDOWS 7
+       ===================================================================== */
+    const WIN7_ICONS = {
+      lixeira: `<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M12 11 L15.5 41 C15.8 42.8 32.2 42.8 32.5 41 L36 11 Z" fill="rgba(165,215,245,0.68)" stroke="#5b88a8" stroke-width="1.4"/><ellipse cx="24" cy="11" rx="12" ry="3.8" fill="#5e87a6" stroke="#d9eefc" stroke-width="1.6"/><path d="M16.5 14 L18.5 40" stroke="#ffffff" stroke-width="2" stroke-opacity="0.7"/></svg>`,
+      fotografias: `<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M5 13 L5 39 L37 39 L40 16 L20 16 L17 12 Z" fill="#f7da72" stroke="#a6720c" stroke-width="1"/><rect x="13" y="9" width="22" height="17" fill="#48b3ff" stroke="#fff" stroke-width="1.5"/><path d="M13 26 Q20 18 26 22 T35 20 L35 26 Z" fill="#4eb82e"/><path d="M5 39 L10 19 L43 19 L37.5 39 Z" fill="#f7c948" stroke="#b3780e" stroke-width="1"/></svg>`,
+      projetos: `<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M5 13 L5 39 L37 39 L40 16 L20 16 L17 12 Z" fill="#f7da72" stroke="#a6720c" stroke-width="1"/><rect x="13" y="8" width="20" height="20" fill="#fff" stroke="#7c96b0" stroke-width="1"/><path d="M16 14 H29 M16 18 H26" stroke="#3b78b8" stroke-width="1.5"/><path d="M5 39 L10 19 L43 19 L37.5 39 Z" fill="#f7c948" stroke="#b3780e" stroke-width="1"/></svg>`,
+      sobre: `<svg viewBox="0 0 48 48" width="100%" height="100%"><rect x="9" y="7" width="30" height="34" rx="2" fill="#2994b2" stroke="#11465c" stroke-width="1.2"/><rect x="12" y="10" width="24" height="28" fill="#ffffff"/><path d="M15 17 H33 M15 22 H33 M15 27 H28" stroke="#6aa4c4" stroke-width="1.6"/></svg>`,
+      media: `<svg viewBox="0 0 48 48" width="100%" height="100%"><circle cx="24" cy="24" r="18" fill="#1876cc" stroke="#0d457a" stroke-width="1"/><path d="M9 17 A17 17 0 0 1 25 6.5 L25 11.5 A12 12 0 0 0 13.5 19 Z" fill="#ff8f1f"/><circle cx="24" cy="24" r="11" fill="#228ae6" stroke="rgba(255,255,255,0.65)" stroke-width="1"/><polygon points="21,17 31,24 21,31" fill="#ffffff"/></svg>`,
+      mural: `<svg viewBox="0 0 48 48" width="100%" height="100%"><path d="M22 8 H40 A4 4 0 0 1 44 12 V24 A4 4 0 0 1 40 28 H38 V33 L32 28 H22 A4 4 0 0 1 18 24 V12 A4 4 0 0 1 22 8 Z" fill="#52b83b"/><path d="M8 14 H30 A4 4 0 0 1 34 18 V30 A4 4 0 0 1 30 34 H18 L11 40 V34 H8 A4 4 0 0 1 4 30 V18 A4 4 0 0 1 8 14 Z" fill="#29a7e8" stroke="#0d4b7d" stroke-width="1"/><path d="M10 23 H27 M10 28 H22" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/></svg>`
+    };
+
+    // Preenche automaticamente os mini-ícones SVG na Barra de Tarefas e no Menu Iniciar
+    document.querySelectorAll(".si-icon").forEach(el => {
+      const key = el.dataset.si;
+      if (WIN7_ICONS[key]) {
+        el.innerHTML = WIN7_ICONS[key];
+        el.style.display = "inline-flex";
+        el.style.width = el.closest(".task-icon") ? "26px" : "20px";
+        el.style.height = el.closest(".task-icon") ? "26px" : "20px";
+      }
+    });
+
+    let topZ = 20;
+    const windowsLayer = document.getElementById("windows-layer");
+    const openWindows = {};
+
+    const APP_CONFIG = {
+      lixeira: {
+        title: "Lixeira",
+        path: "Lixeira",
+        w: 440, h: 300, x: 130, y: 86,
+        render: (container, cfg) => {
+          container.innerHTML = `
+            <div class="explorer-toolbar"><div class="address-bar">${cfg.path}</div></div>
+            <div style="padding:28px; text-align:center; color:#4f6275; font-size:13px;">
+              <div style="width:54px; height:54px; margin:0 auto 10px;">${WIN7_ICONS.lixeira}</div>
+              Esta pasta está vazia.
+            </div>`;
+        }
+      },
+      fotografias: {
+        title: "Fotografias",
+        path: "C:\\Usuários\\Mailon\\Imagens\\Fotografias",
+        w: 560, h: 380, x: 110, y: 50,
+        render: renderFotografias
+      },
+      projetos: {
+        title: "Projetos",
+        path: "C:\\Usuários\\Mailon\\Documentos\\Projetos",
+        w: 580, h: 390, x: 150, y: 76,
+        render: renderProjetos
+      },
+      sobre: {
+        title: "Sobre_mim.txt - Bloco de Notas",
+        w: 540, h: 390, x: 190, y: 100,
+        render: renderSobre
+      },
+      media: {
+        title: "Windows Media Player",
+        w: 440, h: 410, x: 240, y: 80,
+        render: renderMediaPlayer
+      },
+      mural: {
+        title: "C:\\Utilitários\\Mural_de_Recados.exe",
+        w: 520, h: 440, x: 210, y: 56,
+        render: renderMural
+      }
+    };
+
+    function focusWindow(appId) {
+      document.querySelectorAll(".window").forEach(w => w.classList.add("inactive"));
+      document.querySelectorAll(".task-icon").forEach(t => t.classList.remove("active"));
+      const win = openWindows[appId];
+      if (!win) return;
+      win.classList.remove("minimized", "inactive");
+      win.style.zIndex = ++topZ;
+      const taskBtn = document.querySelector(`.task-icon[data-task="${appId}"]`);
+      if (taskBtn) taskBtn.classList.add("running", "active");
+    }
+
+    function openApp(appId) {
+      const cfg = APP_CONFIG[appId];
+      if (!cfg) return;
+      closeStartMenu();
+
+      if (openWindows[appId]) {
+        focusWindow(appId);
+        return;
+      }
+
+      const win = document.createElement("div");
+      win.className = "window";
+      win.dataset.app = appId;
+      win.style.width = cfg.w + "px";
+      win.style.height = cfg.h + "px";
+      win.style.left = cfg.x + "px";
+      win.style.top = cfg.y + "px";
+      win.style.zIndex = ++topZ;
+
+      win.innerHTML = `
+        <div class="window-titlebar">
+          <div class="window-title"><span style="display:inline-flex; width:16px; height:16px;">${WIN7_ICONS[appId] || ""}</span>${cfg.title}</div>
+          <div class="window-controls">
+            <button class="win-btn min" title="Minimizar">_</button>
+            <button class="win-btn max" title="Maximizar / Restaurar">□</button>
+            <button class="win-btn close" title="Fechar">✕</button>
+          </div>
+        </div>
+        <div class="window-body"></div>
+      `;
+
+      const body = win.querySelector(".window-body");
+      cfg.render(body, cfg);
+
+      win.addEventListener("mousedown", () => focusWindow(appId));
+
+      win.querySelector(".min").addEventListener("click", (e) => {
+        e.stopPropagation();
+        win.classList.add("minimized");
+        const taskBtn = document.querySelector(`.task-icon[data-task="${appId}"]`);
+        if (taskBtn) taskBtn.classList.remove("active");
+      });
+
+      win.querySelector(".max").addEventListener("click", (e) => {
+        e.stopPropagation();
+        win.classList.toggle("maximized");
+      });
+
+      win.querySelector(".close").addEventListener("click", (e) => {
+        e.stopPropagation();
+        if (appId === "media") stopAudio();
+        win.remove();
+        delete openWindows[appId];
+        const taskBtn = document.querySelector(`.task-icon[data-task="${appId}"]`);
+        if (taskBtn) taskBtn.classList.remove("running", "active");
+      });
+
+      makeDraggable(win, win.querySelector(".window-titlebar"));
+      windowsLayer.appendChild(win);
+      openWindows[appId] = win;
+      focusWindow(appId);
+    }
+
+    function makeDraggable(win, handle) {
+      let dragging = false, startX = 0, startY = 0, initLeft = 0, initTop = 0;
+
+      handle.addEventListener("mousedown", (e) => {
+        if (e.target.closest(".window-controls") || win.classList.contains("maximized")) return;
+        dragging = true;
+        startX = e.clientX;
+        startY = e.clientY;
+        initLeft = win.offsetLeft;
+        initTop = win.offsetTop;
+        focusWindow(win.dataset.app);
+      });
+
+      document.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        win.style.left = Math.max(0, Math.min(window.innerWidth - 100, initLeft + e.clientX - startX)) + "px";
+        win.style.top = Math.max(0, Math.min(window.innerHeight - 70, initTop + e.clientY - startY)) + "px";
+      });
+
+      document.addEventListener("mouseup", () => { dragging = false; });
+    }
+
+    /* =====================================================================
+       RENDERIZADORES DOS APLICATIVOS
+       ===================================================================== */
+    function renderFotografias(container, cfg) {
+      container.innerHTML = `
+        <div class="explorer-toolbar">
+          <div class="address-bar">🖼️ ${cfg.path}</div>
+        </div>
+        <div class="explorer-grid">
+          ${PHOTOS_DATA.map(p => `
+            <div class="explorer-item" data-photo="${p.id}">
+              <div class="photo-thumb" style="background:${p.grad};"></div>
+              <div>${p.title}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      container.querySelectorAll("[data-photo]").forEach(el => {
+        el.addEventListener("click", () => {
+          const p = PHOTOS_DATA.find(x => x.id === el.dataset.photo);
+          showModal(p.title, `
+            <div style="width:100%; height:220px; border-radius:4px; background:${p.grad}; margin-bottom:12px; border:1px solid #ccc;"></div>
+            <p><strong>${p.title}</strong></p>
+            <p style="margin-top:4px; color:#4f6275;">${p.note}</p>
+          `);
+        });
+      });
+    }
+
+    function renderProjetos(container, cfg) {
+      container.innerHTML = `
+        <div class="explorer-toolbar">
+          <div class="address-bar">📁 ${cfg.path}</div>
+        </div>
+        <div class="explorer-grid">
+          ${PROJECTS_DATA.map(p => `
+            <div class="explorer-item" data-proj="${p.id}">
+              <div style="font-size:36px;">📂</div>
+              <div><strong>${p.name}</strong></div>
+              <div class="item-meta">${p.tag}</div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      container.querySelectorAll("[data-proj]").forEach(el => {
+        el.addEventListener("click", () => {
+          const p = PROJECTS_DATA.find(x => x.id === el.dataset.proj);
+          showModal(p.name, `
+            <p style="font-size:11.5px; color:#1c6cb0; font-weight:700; margin-bottom:6px;">${p.tag}</p>
+            <p style="margin-bottom:10px;">${p.desc}</p>
+            <p style="font-size:12px; background:#f2f6fb; padding:8px; border-radius:4px; border:1px solid #d2dfed;">
+              <strong>Tecnologias:</strong> ${p.tech}
+            </p>
+          `);
+        });
+      });
+    }
+
+    function renderSobre(container) {
+      container.innerHTML = `
+        <div class="notepad-menu">
+          <span>Arquivo</span><span>Editar</span><span>Formatar</span><span>Exibir</span><span>Ajuda</span>
+        </div>
+        <div class="notepad-content">${SOBRE_TEXT}</div>
+        <div class="notepad-status">
+          <span>Ln 1, Col 1</span>
+          <span>100%</span>
+          <span>UTF-8</span>
+        </div>
+      `;
+    }
+
+    /* Windows Media Player + Web Audio API */
+    let audioCtx = null, isPlaying = false, currentTrack = 0, playTimer = null, elapsed = 0, noteIdx = 0;
+
+    function playNote(freq) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.65);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.65);
+      } catch (e) {}
+    }
+
+    function stopAudio() {
+      isPlaying = false;
+      clearInterval(playTimer);
+      playTimer = null;
+    }
+
+    function renderMediaPlayer(container) {
+      const bars = Array.from({ length: 14 }, () => `<div class="vis-bar"></div>`).join("");
+      container.innerHTML = `
+        <div class="wmp-shell">
+          <div class="wmp-stage">
+            <div class="wmp-visualizer" id="wmp-vis">${bars}</div>
+            <div>
+              <div class="wmp-track-title" id="wmp-title">${PLAYLIST[currentTrack].title}</div>
+              <div class="wmp-track-artist" id="wmp-artist" style="text-align:center;">${PLAYLIST[currentTrack].artist}</div>
+            </div>
+            <div class="wmp-playlist" id="wmp-playlist">
+              ${PLAYLIST.map((t, i) => `
+                <div class="wmp-track-item ${i === currentTrack ? "active" : ""}" data-idx="${i}">
+                  <span>${i + 1}. ${t.title}</span>
+                  <span>${Math.floor(t.duration / 60)}:${String(t.duration % 60).padStart(2, "0")}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+          <div class="wmp-controls">
+            <div class="wmp-progress-wrap">
+              <span id="wmp-elapsed">0:00</span>
+              <div class="wmp-progress"><div class="wmp-progress-fill" id="wmp-fill"></div></div>
+              <span id="wmp-total">${Math.floor(PLAYLIST[currentTrack].duration / 60)}:${String(PLAYLIST[currentTrack].duration % 60).padStart(2, "0")}</span>
+            </div>
+            <div class="wmp-buttons">
+              <button class="wmp-btn sm" id="wmp-prev" title="Anterior">⏮</button>
+              <button class="wmp-btn lg" id="wmp-play" title="Reproduzir / Pausar">▶</button>
+              <button class="wmp-btn sm" id="wmp-next" title="Próxima">⏭</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const updateUI = () => {
+        const t = PLAYLIST[currentTrack];
+        const titleEl = container.querySelector("#wmp-title");
+        const artistEl = container.querySelector("#wmp-artist");
+        const totalEl = container.querySelector("#wmp-total");
+        const elapsedEl = container.querySelector("#wmp-elapsed");
+        const fillEl = container.querySelector("#wmp-fill");
+        const playBtn = container.querySelector("#wmp-play");
+        if (!titleEl) return;
+        titleEl.textContent = t.title;
+        artistEl.textContent = t.artist;
+        totalEl.textContent = `${Math.floor(t.duration / 60)}:${String(t.duration % 60).padStart(2, "0")}`;
+        elapsedEl.textContent = `${Math.floor(elapsed / 60)}:${String(elapsed % 60).padStart(2, "0")}`;
+        fillEl.style.width = `${Math.min(100, (elapsed / t.duration) * 100)}%`;
+        playBtn.textContent = isPlaying ? "⏸" : "▶";
+        container.querySelectorAll(".wmp-track-item").forEach((item, idx) => {
+          item.classList.toggle("active", idx === currentTrack);
+        });
+      };
+
+      const startLoop = () => {
+        clearInterval(playTimer);
+        isPlaying = true;
+        updateUI();
+        playTimer = setInterval(() => {
+          const t = PLAYLIST[currentTrack];
+          elapsed++;
+          playNote(t.notes[noteIdx % t.notes.length]);
+          noteIdx++;
+          if (elapsed >= t.duration) {
+            elapsed = 0;
+            currentTrack = (currentTrack + 1) % PLAYLIST.length;
+          }
+          container.querySelectorAll(".vis-bar").forEach(bar => {
+            bar.style.height = (10 + Math.random() * 54) + "px";
+          });
+          updateUI();
+        }, 700);
+      };
+
+      container.querySelector("#wmp-play").addEventListener("click", () => {
+        if (isPlaying) {
+          stopAudio();
+          updateUI();
+        } else {
+          startLoop();
+        }
+      });
+
+      container.querySelector("#wmp-prev").addEventListener("click", () => {
+        currentTrack = (currentTrack - 1 + PLAYLIST.length) % PLAYLIST.length;
+        elapsed = 0;
+        if (isPlaying) startLoop(); else updateUI();
+      });
+
+      container.querySelector("#wmp-next").addEventListener("click", () => {
+        currentTrack = (currentTrack + 1) % PLAYLIST.length;
+        elapsed = 0;
+        if (isPlaying) startLoop(); else updateUI();
+      });
+
+      container.querySelectorAll(".wmp-track-item").forEach(item => {
+        item.addEventListener("click", () => {
+          currentTrack = Number(item.dataset.idx);
+          elapsed = 0;
+          startLoop();
+        });
+      });
+    }
+
+    /* Mural de Recados (localStorage) */
+    const STORAGE_KEY = "win7_mural_mailon_v1";
+    const AVATARS = ["😎", "💻", "🎧", "☕", "🌟"];
+    let adminMode = false;
+
+    function loadMessages() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return [
+        {
+          id: 1,
+          author: "Visitante Nostálgico",
+          avatar: "😎",
+          text: "Que visual incrível! Deu até saudade do Windows 7 Aero Glass.",
+          date: "Hoje"
+        }
+      ];
+    }
+
+    function saveMessages(list) {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(list)); } catch (e) {}
+    }
+
+    function renderMural(container) {
+      let selectedAvatar = AVATARS[0];
+      container.innerHTML = `
+        <div class="mural-wrap">
+          <div class="mural-form">
+            <div class="mural-row">
+              <input class="mural-input" id="mural-name" placeholder="Seu nome..." maxlength="32" />
+              <div class="avatar-picker">
+                ${AVATARS.map((a, i) => `<button type="button" class="avatar-opt ${i === 0 ? "selected" : ""}" data-av="${a}">${a}</button>`).join("")}
+              </div>
+            </div>
+            <textarea class="mural-textarea" id="mural-msg" placeholder="Escreva um recado retrô..." maxlength="240"></textarea>
+            <div class="mural-row" style="justify-content:space-between;">
+              <div style="display:flex; gap:4px;">
+                <button type="button" class="aero-action-btn" data-emo=":D">:D</button>
+                <button type="button" class="aero-action-btn" data-emo="XD">XD</button>
+                <button type="button" class="aero-action-btn" data-emo="<3">&lt;3</button>
+              </div>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="aero-action-btn" id="mural-admin-btn">Admin: Off</button>
+                <button type="button" class="aero-action-btn" id="mural-send">Publicar</button>
+              </div>
+            </div>
+          </div>
+          <div class="mural-list" id="mural-list"></div>
+        </div>
+      `;
+
+      const listEl = container.querySelector("#mural-list");
+      const drawList = () => {
+        const msgs = loadMessages();
+        listEl.innerHTML = msgs.map(m => `
+          <div class="mural-card">
+            <div class="mural-avatar">${m.avatar}</div>
+            <div class="mural-content">
+              <div class="mural-meta">
+                <span class="mural-author">${m.author}</span>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="mural-date">${m.date}</span>
+                  ${adminMode ? `<button class="aero-action-btn danger" data-del="${m.id}" style="padding:2px 6px; font-size:10px;">Apagar</button>` : ""}
+                </div>
+              </div>
+              <div class="mural-text">${m.text}</div>
+            </div>
+          </div>
+        `).join("") || `<div style="text-align:center; color:#667788; font-size:12px; padding:20px;">Nenhum recado ainda. Seja o primeiro!</div>`;
+
+        listEl.querySelectorAll("[data-del]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const next = loadMessages().filter(m => String(m.id) !== btn.dataset.del);
+            saveMessages(next);
+            drawList();
+          });
+        });
+      };
+
+      container.querySelectorAll(".avatar-opt").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedAvatar = btn.dataset.av;
+          container.querySelectorAll(".avatar-opt").forEach(b => b.classList.remove("selected"));
+          btn.classList.add("selected");
+        });
+      });
+
+      container.querySelectorAll("[data-emo]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const ta = container.querySelector("#mural-msg");
+          ta.value += " " + btn.dataset.emo;
+          ta.focus();
+        });
+      });
+
+      container.querySelector("#mural-admin-btn").addEventListener("click", (e) => {
+        adminMode = !adminMode;
+        e.target.textContent = adminMode ? "Admin: On" : "Admin: Off";
+        drawList();
+      });
+
+      container.querySelector("#mural-send").addEventListener("click", () => {
+        const name = container.querySelector("#mural-name").value.trim() || "Anônimo";
+        const text = container.querySelector("#mural-msg").value.trim();
+        if (!text) return;
+        const safeText = text.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const safeName = name.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        const msgs = loadMessages();
+        msgs.unshift({
+          id: Date.now(),
+          author: safeName,
+          avatar: selectedAvatar,
+          text: safeText,
+          date: new Date().toLocaleDateString("pt-BR")
+        });
+        saveMessages(msgs);
+        container.querySelector("#mural-msg").value = "";
+        drawList();
+      });
+
+      drawList();
+    }
+
+    /* =====================================================================
+       MODAL INTERNO
+       ===================================================================== */
+    const modalOverlay = document.getElementById("modal-overlay");
+    function showModal(title, html) {
+      document.getElementById("modal-title").textContent = title;
+      document.getElementById("modal-inner").innerHTML = html;
+      modalOverlay.classList.add("open");
+    }
+    document.getElementById("modal-close").addEventListener("click", () => modalOverlay.classList.remove("open"));
+    modalOverlay.addEventListener("click", (e) => {
+      if (e.target === modalOverlay) modalOverlay.classList.remove("open");
+    });
+
+    /* =====================================================================
+       MENU INICIAR, BARRA DE TAREFAS E ATALHOS
+       ===================================================================== */
+    const startMenu = document.getElementById("start-menu");
+    const startOrb = document.getElementById("start-orb");
+    function closeStartMenu() { startMenu.classList.remove("open"); }
+
+    startOrb.addEventListener("click", (e) => {
+      e.stopPropagation();
+      startMenu.classList.toggle("open");
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!startMenu.contains(e.target) && e.target !== startOrb && !startOrb.contains(e.target)) {
+        closeStartMenu();
+      }
+    });
+
+    document.querySelectorAll("[data-open]").forEach(el => {
+      el.addEventListener("click", () => openApp(el.dataset.open));
+    });
+
+    document.getElementById("start-search-input").addEventListener("input", (e) => {
+      const q = e.target.value.toLowerCase();
+      document.querySelectorAll("#start-apps-list .start-app-item").forEach(item => {
+        item.style.display = item.textContent.toLowerCase().includes(q) ? "flex" : "none";
+      });
+    });
+
+    document.querySelectorAll(".desktop-icon").forEach(icon => {
+      icon.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".desktop-icon").forEach(i => i.classList.remove("selected"));
+        icon.classList.add("selected");
+      });
+      icon.addEventListener("dblclick", () => openApp(icon.dataset.app));
+      icon.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") openApp(icon.dataset.app);
+      });
+    });
+
+    document.getElementById("desktop").addEventListener("click", () => {
+      document.querySelectorAll(".desktop-icon").forEach(i => i.classList.remove("selected"));
+    });
+
+    document.querySelectorAll(".task-icon").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const appId = btn.dataset.task;
+        const win = openWindows[appId];
+        if (!win) {
+          openApp(appId);
+        } else if (win.classList.contains("minimized") || win.classList.contains("inactive")) {
+          focusWindow(appId);
+        } else {
+          win.classList.add("minimized");
+          btn.classList.remove("active");
+        }
+      });
+    });
+
+    /* Botão Mostrar Área de Trabalho */
+    document.getElementById("show-desktop-btn").addEventListener("click", () => {
+      const wins = Object.values(openWindows);
+      const anyVisible = wins.some(w => !w.classList.contains("minimized"));
+      wins.forEach(w => {
+        if (anyVisible) w.classList.add("minimized");
+        else w.classList.remove("minimized");
+      });
+      if (anyVisible) {
+        document.querySelectorAll(".task-icon").forEach(t => t.classList.remove("active"));
+      }
+    });
+
+    /* Assistente */
+    const bubble = document.getElementById("assistant-bubble");
+    document.getElementById("assistant-close").addEventListener("click", () => bubble.classList.add("hidden"));
+    document.getElementById("show-tip-btn").addEventListener("click", () => {
+      bubble.classList.remove("hidden");
+      closeStartMenu();
+    });
+
+    /* Desligar */
+    const shutdownScreen = document.getElementById("shutdown-screen");
+    document.getElementById("shutdown-btn").addEventListener("click", () => {
+      stopAudio();
+      closeStartMenu();
+      shutdownScreen.classList.add("open");
+    });
+    document.getElementById("restart-btn").addEventListener("click", () => {
+      shutdownScreen.classList.remove("open");
+    });
+
+    /* Som bandeja */
+    let soundMuted = false;
+    document.getElementById("tray-sound").addEventListener("click", () => {
+      soundMuted = !soundMuted;
+      document.getElementById("sound-wave-1").style.opacity = soundMuted ? "0.18" : "1";
+      document.getElementById("sound-wave-2").style.opacity = soundMuted ? "0.18" : "1";
+      if (soundMuted) stopAudio();
+    });
+
+    /* =====================================================================
+       RELÓGIO DIGITAL, ANALÓGICO E MEDIDOR CPU/RAM
+       ===================================================================== */
+    const marksGroup = document.getElementById("clock-marks");
+    for (let i = 0; i < 12; i++) {
+      const angle = (i * 30) * Math.PI / 180;
+      const x1 = 60 + Math.sin(angle) * 47;
+      const y1 = 60 - Math.cos(angle) * 47;
+      const x2 = 60 + Math.sin(angle) * 52;
+      const y2 = 60 - Math.cos(angle) * 52;
+      const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+      line.setAttribute("x1", x1);
+      line.setAttribute("y1", y1);
+      line.setAttribute("x2", x2);
+      line.setAttribute("y2", y2);
+      line.setAttribute("stroke", "rgba(255,255,255,0.75)");
+      line.setAttribute("stroke-width", i % 3 === 0 ? "2.4" : "1.2");
+      marksGroup.appendChild(line);
+    }
+
+    function updateClocks() {
+      const now = new Date();
+      document.getElementById("clock-time").textContent = now.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+      document.getElementById("clock-date").textContent = now.toLocaleDateString("pt-BR");
+
+      const sec = now.getSeconds();
+      const min = now.getMinutes();
+      const hr = now.getHours() % 12;
+      document.getElementById("hand-sec").setAttribute("transform", `rotate(${sec * 6} 60 60)`);
+      document.getElementById("hand-min").setAttribute("transform", `rotate(${min * 6 + sec * 0.1} 60 60)`);
+      document.getElementById("hand-hour").setAttribute("transform", `rotate(${hr * 30 + min * 0.5} 60 60)`);
+    }
+
+    function updateMeters() {
+      const cpu = Math.round(12 + Math.random() * 28);
+      const ram = Math.round(42 + Math.random() * 14);
+      document.getElementById("cpu-val").textContent = cpu + "%";
+      document.getElementById("cpu-fill").style.width = cpu + "%";
+      document.getElementById("ram-val").textContent = ram + "%";
+      document.getElementById("ram-fill").style.width = ram + "%";
+    }
+
+    updateClocks();
+    setInterval(updateClocks, 1000);
+    setInterval(updateMeters, 2500);
+  </script>
+<script type="module">
+/* =====================================================================
+   CONFIGURAÇÃO — PREENCHA ESTA PARTE
+   ===================================================================== */
+const FIREBASE_CONFIG = { apiKey: "AIzaSyA9nHxd81-cjqd0PbIeTgWO96aTNDj9qtk", authDomain: "portfolio-mailon.firebaseapp.com", projectId: "portfolio-mailon", appId: "1:1040311471282:web:bfa5e999fd62faca528dab" };
+const PLAYLISTS = {
+  "Windows 7": PLAYLIST.map(x => ({ t: x.title, a: x.artist, dur: x.duration, notes: x.notes })), // faixas originais do seu site
+  // Para músicas reais, descomente e ajuste (arquivos MP3 na pasta indicada):
+  "Outros artistas": [ /* { t: "Nome", a: "Artista", src: "assets/musicas/outros/musica1.mp3" } */ ],
+  "Autorais":        [ /* { t: "Nome", a: "Mailon",  src: "assets/musicas/autorais/musica1.mp3" } */ ]
+};
+/* ===================================================================== */
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const V = "https://www.gstatic.com/firebasejs/10.12.2/";
+let fb = null, isAdmin = false;
+if (FIREBASE_CONFIG.projectId) {
+  try {
+    const [A, F, U] = await Promise.all([import(V + "firebase-app.js"), import(V + "firebase-firestore.js"), import(V + "firebase-auth.js")]);
+    const app = A.initializeApp(FIREBASE_CONFIG);
+    fb = { F, U, db: F.getFirestore(app), auth: U.getAuth(app) };
+    U.onAuthStateChanged(fb.auth, u => { isAdmin = !!u; document.dispatchEvent(new Event("mural-auth")); });
+  } catch (e) { console.warn("Firebase indisponível", e); }
+}
+
+/* ---------- MURAL COMPARTILHADO ---------- */
+const loc = () => { try { return JSON.parse(localStorage.getItem("mural_local") || "[]"); } catch (e) { return []; } };
+APP_CONFIG.mural.render = (c) => {
+  let av = AVATARS[0], cache = [];
+  c.innerHTML = `<div class="mural-wrap"><div class="mural-form">
+    <div class="mural-row"><input class="mural-input" id="m-name" placeholder="Seu nome..." maxlength="32">
+      <div class="avatar-picker">${AVATARS.map((a, i) => `<button type="button" class="avatar-opt ${i ? "" : "selected"}" data-av="${a}">${a}</button>`).join("")}</div></div>
+    <textarea class="mural-textarea" id="m-msg" placeholder="Deixe um recado (1 por dia)..." maxlength="240"></textarea>
+    <div class="mural-row" style="justify-content:space-between"><span style="font-size:11px;color:#5b6d82">${fb ? "Mural online" : "Modo local: configure o Firebase"}</span>
+      <div style="display:flex;gap:6px"><button type="button" class="aero-action-btn" id="m-admin"></button><button type="button" class="aero-action-btn" id="m-send">Enviar</button></div></div></div>
+    <div class="mural-list" id="m-list"></div></div>`;
+  const q = s => c.querySelector(s), list = q("#m-list"), adm = q("#m-admin");
+  const draw = () => {
+    adm.textContent = isAdmin ? "Sair do admin" : "Administrador";
+    list.innerHTML = cache.map(m => `<div class="mural-card"><div class="mural-avatar">${esc(m.avatar)}</div><div class="mural-content">
+      <div class="mural-meta"><span class="mural-author">${esc(m.author)}</span><span class="mural-date">${esc(m.date)}</span></div>
+      <div class="mural-text">${esc(m.text)}</div>
+      ${isAdmin && fb ? `<div style="margin-top:6px;display:flex;gap:6px"><button class="aero-action-btn" data-ed="${esc(m.id)}">Editar</button><button class="aero-action-btn danger" data-del="${esc(m.id)}">Apagar</button></div>` : ""}
+      </div></div>`).join("") || "<div style='text-align:center;color:#667788;font-size:12px;padding:20px'>Nenhum recado ainda.</div>";
+  };
+  if (fb) fb.F.onSnapshot(fb.F.query(fb.F.collection(fb.db, "recados"), fb.F.orderBy("ts", "desc"), fb.F.limit(100)),
+    s => { cache = s.docs.map(d => ({ id: d.id, ...d.data() })); draw(); });
+  else { cache = loc(); draw(); }
+  document.addEventListener("mural-auth", () => c.isConnected && draw());
+  list.onclick = async e => {
+    const b = e.target.closest("button"); if (!b || !fb) return;
+    const ref = fb.F.doc(fb.db, "recados", b.dataset.del || b.dataset.ed);
+    if (b.dataset.del && confirm("Apagar este recado?")) await fb.F.deleteDoc(ref);
+    if (b.dataset.ed) { const t = prompt("Editar recado:", cache.find(x => x.id === b.dataset.ed).text); if (t) await fb.F.updateDoc(ref, { text: t.slice(0, 240) }); }
+  };
+  adm.onclick = () => {
+    if (!fb) return alert("Configure o Firebase primeiro.");
+    if (isAdmin) return fb.U.signOut(fb.auth);
+    showModal("Administrador do Mural", `<input id="a-mail" class="mural-input" placeholder="Email" style="width:100%;margin-bottom:8px"><input id="a-pass" type="password" class="mural-input" placeholder="Senha" style="width:100%;margin-bottom:8px"><button class="aero-action-btn" id="a-go">Entrar</button> <span id="a-err" style="color:#a33;font-size:12px"></span>`);
+    document.getElementById("a-go").onclick = async () => {
+      try { await fb.U.signInWithEmailAndPassword(fb.auth, document.getElementById("a-mail").value, document.getElementById("a-pass").value); document.getElementById("modal-overlay").classList.remove("open"); }
+      catch (e) { document.getElementById("a-err").textContent = "Email ou senha inválidos."; }
+    };
+  };
+  q("#m-send").onclick = async () => {
+    const text = q("#m-msg").value.trim().slice(0, 240); if (!text) return;
+    const hoje = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem("mural_ultimo") === hoje && !isAdmin) return alert("Você já deixou um recado hoje. Volte amanhã!");
+    const m = { author: q("#m-name").value.trim().slice(0, 32) || "Anônimo", avatar: av, text, date: new Date().toLocaleDateString("pt-BR") };
+    try {
+      if (fb) await fb.F.addDoc(fb.F.collection(fb.db, "recados"), { ...m, ts: fb.F.serverTimestamp() });
+      else { cache = [{ id: String(Date.now()), ...m }, ...cache]; localStorage.setItem("mural_local", JSON.stringify(cache)); draw(); }
+      localStorage.setItem("mural_ultimo", hoje); q("#m-msg").value = "";
+    } catch (e) { alert("Não foi possível enviar agora."); }
+  };
+  c.querySelectorAll(".avatar-opt").forEach(b => b.onclick = () => { av = b.dataset.av; c.querySelectorAll(".avatar-opt").forEach(x => x.classList.toggle("selected", x === b)); });
+};
+
+/* ---------- MEDIA PLAYER: FAIXAS SINTETIZADAS + MP3 REAIS ---------- */
+const au = new Audio(); let pl = "Windows 7", ti = 0, ac = null, syn = null, sT = 0;
+const note = f => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(.06, ac.currentTime); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + .65); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + .65); } catch (e) {} };
+const stopSyn = () => { clearInterval(syn); syn = null; };
+window.stopAudio = () => { au.pause(); stopSyn(); };
+APP_CONFIG.media.render = (c) => {
+  c.innerHTML = `<div class="wmp-shell"><div class="wmp-stage"><div class="wmp-visualizer">${"<div class='vis-bar'></div>".repeat(14)}</div>
+    <div><div class="wmp-track-title" id="p-t"></div><div class="wmp-track-artist" id="p-a" style="text-align:center"></div></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:center">${Object.keys(PLAYLISTS).map(k => `<button class="aero-action-btn" data-pl="${k}">${k}</button>`).join("")}</div>
+    <div class="wmp-playlist" id="p-list"></div></div>
+    <div class="wmp-controls"><div class="wmp-progress-wrap"><span id="p-e">0:00</span><div class="wmp-progress" id="p-bar"><div class="wmp-progress-fill" id="p-f"></div></div><span id="p-d">0:00</span></div>
+    <div class="wmp-buttons"><button class="wmp-btn sm" id="p-prev">⏮</button><button class="wmp-btn lg" id="p-play">▶</button><button class="wmp-btn sm" id="p-next">⏭</button></div></div></div>`;
+  const q = s => c.querySelector(s), L = () => PLAYLISTS[pl], cur = () => L()[ti];
+  const fmt = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
+  const playing = () => !!syn || (!!au.src && !au.paused);
+  const prog = (e, d) => { if (!c.isConnected) return; q("#p-e").textContent = fmt(e); q("#p-d").textContent = fmt(d); q("#p-f").style.width = (e / d * 100 || 0) + "%"; };
+  const ui = () => {
+    if (!c.isConnected) return; const t = cur();
+    q("#p-t").textContent = t ? t.t : "Nenhuma música nesta lista"; q("#p-a").textContent = t ? t.a : "Adicione arquivos em PLAYLISTS";
+    q("#p-list").innerHTML = L().map((x, i) => `<div class="wmp-track-item ${i == ti ? "active" : ""}" data-i="${i}"><span>${i + 1}. ${esc(x.t)}</span></div>`).join("");
+    q("#p-play").textContent = playing() ? "⏸" : "▶";
+    if (t) t.notes ? prog(sT, t.dur) : prog(au.currentTime || 0, au.duration);
+  };
+  const play = () => {
+    const t = cur(); if (!t) return;
+    if (t.notes) {
+      au.pause(); au.removeAttribute("src"); stopSyn();
+      syn = setInterval(() => { note(t.notes[sT % t.notes.length]); sT++; prog(sT, t.dur); if (sT >= t.dur) set(ti + 1, true); }, 700);
+    } else {
+      stopSyn(); if (!au.src || !au.src.endsWith(t.src)) au.src = t.src;
+      au.play().catch(() => { if (c.isConnected) q("#p-t").textContent = "Arquivo não encontrado: " + t.src; });
+    }
+    ui();
+  };
+  const set = (i, p) => { stopSyn(); au.pause(); au.removeAttribute("src"); sT = 0; ti = (i + L().length) % L().length; ui(); if (p) play(); };
+  q("#p-play").onclick = () => { if (playing()) { au.pause(); stopSyn(); ui(); } else play(); };
+  q("#p-prev").onclick = () => set(ti - 1, playing()); q("#p-next").onclick = () => set(ti + 1, playing());
+  q("#p-list").onclick = e => { const r = e.target.closest("[data-i]"); if (r) set(+r.dataset.i, true); };
+  c.querySelectorAll("[data-pl]").forEach(b => b.onclick = () => { pl = b.dataset.pl; set(0, false); });
+  q("#p-bar").onclick = e => {
+    const r = q("#p-bar").getBoundingClientRect(), f = (e.clientX - r.left) / r.width, t = cur(); if (!t) return;
+    if (t.notes) { sT = Math.round(f * t.dur); prog(sT, t.dur); } else if (au.duration) au.currentTime = au.duration * f;
+  };
+  au.ontimeupdate = () => prog(au.currentTime, au.duration);
+  au.onplay = au.onpause = ui; au.onended = () => set(ti + 1, true);
+  const vis = setInterval(() => { if (!c.isConnected) return clearInterval(vis); c.querySelectorAll(".vis-bar").forEach(b => b.style.height = (playing() ? 10 + Math.random() * 54 : 8) + "px"); }, 180);
+  ui();
+};
+
+/* ---------- ASSISTENTE INTERATIVO ---------- */
+const bub = document.getElementById("assistant-bubble"), acts = bub.querySelector(".bubble-actions");
+const say = h => acts.previousElementSibling.innerHTML = h;
+const menu = () => {
+  say("Olá! Como posso ajudar?");
+  acts.innerHTML = `<button class="bubble-btn" data-q="o">O que é este site?</button><button class="bubble-btn" data-q="m">Tocar uma música</button><button class="bubble-btn" data-q="r">Deixar um recado</button><button class="bubble-btn" data-q="n">Não preciso de ajuda agora</button>`;
+};
+bub.addEventListener("click", e => {
+  const k = e.target.dataset && e.target.dataset.q; if (!k) return;
+  if (k == "o") say("Este é o portfólio de <strong>Mailon</strong>, feito como um Windows 7: projetos, fotos, músicas e um mural de recados.");
+  if (k == "m") openApp("media"); if (k == "r") openApp("mural"); if (k == "n") bub.classList.add("hidden");
+});
+const tip = document.getElementById("show-tip-btn"); tip.addEventListener("click", menu); tip.querySelector("span").textContent = "Chamar Assistente";
+menu();
+
+/* ---------- TELA INICIAL + PROTETOR DE TELA ---------- */
+const saver = document.createElement("div"); saver.id = "saver"; saver.innerHTML = '<div id="saver-logo">Mailon® Guimarães<br><small>Windows 7</small></div>'; document.body.appendChild(saver);
+let idle; const arm = () => { clearTimeout(idle); saver.classList.remove("on"); idle = setTimeout(() => saver.classList.add("on"), 60000); };
+["mousemove", "keydown", "mousedown", "touchstart"].forEach(ev => document.addEventListener(ev, arm)); arm();
+const boot = document.createElement("div"); boot.id = "boot"; boot.innerHTML = '<div class="boot-orb"></div><div>Iniciando o Windows</div><div class="boot-bar"><i></i></div>'; document.body.appendChild(boot);
+const endBoot = () => { boot.classList.add("off"); setTimeout(() => boot.remove(), 600); }; boot.onclick = endBoot; setTimeout(endBoot, 2600);
+</script>
+<script>
+/* ===== ÍCONES PNG (opcional) ===== */
+// Coloque seus PNGs em assets/icons/. Se o arquivo não existir, o ícone SVG atual continua.
+const ICON_FILES = { lixeira:"assets/icons/lixeira.png", fotografias:"assets/icons/fotografias.png", projetos:"assets/icons/projetos.png",
+  sobre:"assets/icons/sobre.png", media:"assets/icons/media.png", mural:"assets/icons/mural.png" };
+Object.entries(ICON_FILES).forEach(([k, src]) => {
+  const im = new Image();
+  im.onload = () => {
+    const tag = `<img src="${src}" alt="" draggable="false">`;
+    WIN7_ICONS[k] = tag;
+    document.querySelectorAll(`.desktop-icon[data-app="${k}"] .icon-graphic,.si-icon[data-si="${k}"]`).forEach(el => el.innerHTML = tag);
+  };
+  im.src = src;
+});
+/* ===== AERO PEEK ===== */
+const pk = document.getElementById("show-desktop-btn");
+pk.addEventListener("mouseenter", () => document.body.classList.add("peek"));
+pk.addEventListener("mouseleave", () => document.body.classList.remove("peek"));
+</script>
+</body>
+</html>
